@@ -21,6 +21,27 @@ const HS = {
   hocTap: "Khi đọc một bài báo, mình muốn tự trả lời được ba câu hỏi. Tác giả đã thử điều gì? Họ làm thí nghiệm trong điều kiện nào? Kết quả ấy giúp mình hiểu thêm điều gì về vật liệu đang học?",
   dinhHuong: "Mình muốn tìm hiểu sâu hơn về vật liệu xử lý nước. Mình sẽ tập ghi lại loại chất ô nhiễm, điều kiện thí nghiệm và nguồn của từng kết quả để dễ so sánh khi đọc bài tiếp theo.",
   mucTieu: "Ở đây mình lưu sáu bài thực hành cùng ảnh thao tác, câu lệnh và báo cáo gốc. Mình muốn khi mở lại một bài, mình vẫn nhớ vì sao đã chọn cách làm đó và lần sau có thể sửa gì.",
+  // Mỗi bài có một câu mục tiêu, dùng chung cho thẻ, trang chi tiết và bản in.
+  mucTieuTungBai: [
+    { // Bài 1 · Tệp tin và thư mục
+      tomTat: "Rèn luyện kỹ năng tạo, đổi tên, sao chép, di chuyển, xóa tệp tin và thư mục một cách thành thạo trên hệ điều hành Windows."
+    },
+    { // Bài 2 · Thông tin học thuật
+      tomTat: "Phát triển kỹ năng tìm kiếm và đánh giá thông tin học thuật từ các nguồn đáng tin cậy."
+    },
+    { // Bài 3 · Viết prompt
+      tomTat: "Phát triển kỹ năng viết prompt hiệu quả để tận dụng tối đa khả năng của các mô hình ngôn ngữ lớn trong học tập."
+    },
+    { // Bài 4 · Hợp tác trực tuyến
+      tomTat: "Thành thạo các công cụ hợp tác trực tuyến và thể hiện năng lực quản lý, điều phối cá nhân trong dự án nhóm."
+    },
+    { // Bài 5 · Sáng tạo nội dung
+      tomTat: "Thành thạo việc sử dụng các công cụ AI tạo sinh để hỗ trợ quá trình sáng tạo nội dung số."
+    },
+    { // Bài 6 · AI có trách nhiệm
+      tomTat: "Phát triển kỹ năng sử dụng AI có trách nhiệm và đạo đức trong học tập và nghiên cứu."
+    }
+  ],
   tongKet: [
     "Lúc thực hành sao chép và di chuyển tệp, mình chỉ cần mở hai thư mục là biết mình đã làm đúng chưa. Đến khi cả nhóm cùng viết báo cáo, việc tìm đúng bản để sửa mới thật sự quan trọng. Mình thấy những thao tác nhỏ ở bài đầu hữu ích nhất khi phải quản lý cả tài liệu tham khảo, ảnh và bản thảo trên Drive.",
     "Điều mình dùng nhiều nhất là kiểm tra xem một nguồn có thực sự trả lời câu hỏi của mình không. Khi đọc về than hoạt tính, mình phải để ý nghiên cứu đó xử lý nước uống hay nước thải. Đến bài luận về vi nhựa, mình cũng mở trang của WHO và UNEP để kiểm tra tên, năm công bố và nội dung các báo cáo mà AI gợi ý.",
@@ -393,6 +414,36 @@ dl div{display:grid;grid-template-columns:38% 1fr;font-size:.97rem}dt{font-size:
 }
 
 
+/* Mục tiêu trên thẻ và trong từng bài */
+.aimIcon{width:1.28em;height:1.28em;flex:none}
+.aimTitle h2,.cardGoal strong{display:flex;align-items:center;gap:.38em;line-height:1.24}
+.aimTitle h2 span,.cardGoal strong span{position:relative;isolation:isolate}
+.aimTitle h2 span::before,.cardGoal strong span::before{
+ content:"";position:absolute;inset:52% -.21em .04em -.2em;background:var(--mark);z-index:-1;
+ transform:rotate(-2deg);border-radius:55% 22% 54% 17%
+}
+.lessoncard .fold{display:flex;flex-direction:column}
+.lessoncard .cardtext{display:flex;flex-direction:column;flex:1}
+.cardtext .memo{margin-bottom:16px}
+.cardGoal{margin-top:auto;border-top:1.5px dashed #b6bc98;padding-top:13px}
+.cardGoal strong{font:800 1.14rem/1.22 var(--round);color:var(--ink)}
+.cardGoal p{margin:5px 0 0;font-size:.96rem;line-height:1.54;text-wrap:pretty}
+.aims.row{display:block;padding-block:34px}
+.aimTitle h2{font-size:clamp(1.42rem,1.95vw,1.68rem);letter-spacing:-.028em}
+.aimTitle p{max-width:84ch;font-size:clamp(1.03rem,1.32vw,1.16rem);font-weight:700;line-height:1.56;margin:12px 0 0;text-wrap:pretty}
+@media screen and (max-width:960px){
+ .aims.row{padding-block:28px}
+ .aimTitle p{margin:10px 0 0;max-width:none}
+}
+@media screen and (min-width:961px) and (max-width:1060px){
+ .aimTitle h2{font-size:1.39rem}
+}
+@media screen and (max-width:595px){
+ .cardGoal{padding-top:11px}
+ .cardtext .memo{margin-bottom:13px}
+ .aimTitle h2{font-size:1.52rem}
+}
+
 @page{size:A4 portrait;margin:0}
 @media print{
 body{margin:0!important;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#shell,dialog,dialog[open]{display:none!important}
@@ -427,6 +478,21 @@ body{margin:0!important;background:white;print-color-adjust:exact;-webkit-print-
 .sheet .skillText{padding:1.3mm .55mm 0}
 .sheet .hanger{margin-top:-.2mm}
 .sheet .hanger:before{min-width:.42mm}
+ /* Căn phần mục tiêu và minh chứng trên cùng một trang A4 cho mỗi bài. */
+ #prints{font-family:Vuon,sans-serif;--round:Vuon,sans-serif}
+ .sheet:not(:first-child):not(:last-child) h1{margin-block:4mm}
+ .sheet .printphotos{margin-block:3mm}
+ .sheet .takeaway{margin-top:3mm}
+ .sheet .printAims{margin:2.4mm 0 3.5mm;padding:2.8mm 3mm;border:1px solid #b1b99d;border-left:1.5mm solid var(--mark);background:#fffef7;border-radius:1.8mm;break-inside:avoid}
+ .sheet .printAims h2{font-size:12.5pt;margin:0 0 1mm}
+ .sheet .printAims .aimTitle p{max-width:none;margin:0;font-size:10.8pt;font-weight:700;line-height:1.34;color:var(--ink)}
+ .sheet:nth-child(7) .printphotos{margin-block:2mm}
+ .sheet:nth-child(7) .ordered{gap:.95mm}
+ .sheet:nth-child(7) .printphotos .photo{width:27%}
+ .sheet:nth-child(7) .printAims{margin-block:2mm 2.5mm}
+ .sheet:nth-child(7) .takeaway{margin-top:2.8mm}
+ .sheet:nth-child(3) .scorePrint :is(td,th){padding-block:1.51mm}
+
 
 
 
@@ -776,9 +842,23 @@ const picture=(i)=>`<div class="picture" style="--tone:${lessons[i].tone}"><svg 
 <use href="#little" transform="translate(47 52) rotate(-18) scale(.93)"/><use href="#little" transform="translate(292 126) scale(.74)"/>
 <use href="#leaf" transform="translate(270 52) rotate(8) scale(.6)"/><use href="#daisy" transform="translate(53 134) scale(.52)"/>
 <use href="#art${i+1}" transform="translate(171 96) rotate(${i%2?5:-5}) scale(.92)"/></svg></div>`;
+// Đọc mục tiêu ở đầu tệp. Không cần sửa riêng phần in.
+const aimIcon=()=>`<svg class="aimIcon" viewBox="0 0 40 40" aria-hidden="true" stroke="#394729" stroke-width="2" stroke-linejoin="round"><circle cx="17.5" cy="22" r="15" fill="#fa806a"/><circle cx="17.5" cy="22" r="10.1" fill="#fff9e2" stroke-width="1.7"/><circle cx="17.5" cy="22" r="4.6" fill="#ef5e4b" stroke-width="1.7"/><path d="M18 21.5 33 6" stroke-linecap="round" stroke-width="2.7"/><path d="m26.4 12.9.5-5.9 6-5.3-.2 5 5.6.1-5.9 5.8Z" fill="#b4d774"/></svg>`;
+function cardGoal(i){
+ const s=HS.mucTieuTungBai?.[i]?.tomTat;
+ return s?`<div class="cardGoal" style="--mark:${lessons[i].tone}"><strong>${aimIcon()}<span>Mục tiêu</span></strong><p>${esc(s)}</p></div>`:'';
+}
+function lessonGoal(i,forPrint=false){
+ const goal=HS.mucTieuTungBai?.[i]?.tomTat;
+ if(!goal)return '';
+ return `<section class="aims${forPrint?' printAims':' row'}" style="--mark:${lessons[i].tone}">
+ <div class="aimTitle"><h2>${aimIcon()}<span>Mục tiêu bài tập</span></h2><p>${esc(goal)}</p></div>
+ </section>`;
+}
+
 function card(i){
  const e=lessons[i];return `<article class="lessoncard"><a class="fold" href="#bai-${i+1}">${picture(i)}<span class="sticker">Bài ${pad(i+1)}</span>
- <div class="cardtext"><h3>${e.name}</h3><p>${e.memo}</p></div></a>
+ <div class="cardtext"><h3>${e.name}</h3><p class="memo">${e.memo}</p>${cardGoal(i)}</div></a>
  <div class="cardactions"><a class="btn green compact" href="#bai-${i+1}" aria-label="Xem bài ${i+1}">${icon('docs')}Xem bài</a>${drive(i,'Báo cáo','btn compact')}</div></article>`
 }
 const skills=['Tổ chức dữ liệu','Thẩm định nguồn tin','Đặt câu hỏi đúng','Phối hợp nhóm','Sáng tạo có chọn lọc','Liêm chính với AI'];
@@ -869,7 +949,7 @@ function lesson(i){
  <div class="headrow"><div class="sheetcard"><span class="code">Bài tập ${e.code} · ${e.tag}</span><h1>${e.name}</h1><p>${e.lead}</p>
  <div class="actions">${drive(i)}<button class="btn" data-doc="${i}">${icon('docs')}Đọc tại đây</button></div></div>
  <div class="postcard"><div class="tape"></div>${picture(i)}<span>Bài ${pad(i+1)} / 06</span></div></div></div>
- <div class="detailbody">${body(i)}
+ <div class="detailbody">${lessonGoal(i)}${body(i)}
  ${row('Minh chứng',`<div class="gallery">${e.photos.slice(0,i===5?1:e.photos.length).map(a=>photo(i,a)).join('')}</div><button class="link" data-doc="${i}">${icon('docs')}Xem đủ ${e.pages} trang báo cáo</button>`)}
  ${row('Điều mình rút ra','<p class="takeaway">'+e.learn+'</p>')}
  <div class="fwd"><a href="${i?'#bai-'+i:'#bai-tap'}" class="btn compact">${i?'Bài trước':'6 bài tập'}</a>${drive(i,'Xem báo cáo','btn compact')}<a href="${i===5?'#tong-ket':'#bai-'+(i+2)}" class="btn compact green">${i===5?'Tổng kết':'Bài sau'}</a></div></div>`
@@ -1050,7 +1130,7 @@ function printPages(){
  ordered(principles.map(([t,x])=>'<b>'+t+'</b> · '+x))+'<p>Mình tham khảo trường hợp Trường Đại học Y Hà Nội. Khi làm bài tại trường mình, mình tuân theo yêu cầu của từng học phần.</p>'
  ];
  $('#prints').innerHTML=frame('Portfolio học tập',fullName,`<div class="printintro"><div><h2>${esc(HS.mon)}</h2><p>${esc(HS.nganh)}<br>${esc(HS.truong)}<br>Mã sinh viên · ${esc(HS.msv)}</p></div>${use('still','0 0 440 345','still')}</div>`+blocks(introTitles,[HS.gioiThieu+' '+HS.cauChuyen,HS.hocTap,HS.dinhHuong,HS.mucTieu]),ext(HS.thuMuc,'Mở thư mục báo cáo','source',''),1)
- +lessons.map((e,i)=>frame('Bài tập '+e.code,e.name,'<p>'+e.lead+'</p>'+condensed[i]+(i===4?'':'<div class="printphotos">'+e.photos.slice(0,2).map(a=>photo(i,a)).join('')+'</div>')+'<p class="takeaway">'+e.learn+'</p>',drive(i,'Xem báo cáo gốc · '+e.pages+' trang','source'),i+2)).join('')
+ +lessons.map((e,i)=>frame('Bài tập '+e.code,e.name,'<p>'+e.lead+'</p>'+lessonGoal(i,true)+condensed[i]+(i===4?'':'<div class="printphotos">'+e.photos.slice(0,2).map(a=>photo(i,a)).join('')+'</div>')+'<p class="takeaway">'+e.learn+'</p>',drive(i,'Xem báo cáo gốc · '+e.pages+' trang','source'),i+2)).join('')
  +frame('Portfolio học tập','Tổng kết',blocks(endTitles,HS.tongKet)+harvest(true)+'<h3>6 báo cáo gốc</h3><div class="printlist">'+lessons.map((v,i)=>drive(i,v.code+' · '+v.name,'source')).join('')+'</div><p>AI hỗ trợ thiết kế web và biên tập từ 6 báo cáo gốc.</p>',esc(HS.email),8);
  inject($('#prints'))
 }
